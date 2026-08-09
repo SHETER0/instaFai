@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstaFai — قائمة المزايا</title>
+  <meta name="description" content="قائمة مزايا InstaFai لتطبيق Instagram على iOS">
+  <style>
+    :root {
+      --bg: #08090b;
+      --surface: #111318;
+      --surface-2: #17191f;
+      --border: rgba(255,255,255,.09);
+      --text: #f5f5f7;
+      --muted: #a7aab3;
+      --accent: #ff375f;
+      --accent-2: #8b5cf6;
+      --green: #35d07f;
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(55, 255, 165, 0.12), transparent 28rem),
+        radial-gradient(circle at 10% 10%, rgba(92, 246, 218, 0.1), transparent 26rem),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.8;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(20px);
+      background: rgba(8,9,11,.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 19px;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #37ff7a, #5cf6d5);
+      color: white;
+      box-shadow: 0 8px 28px rgba(255,55,95,.22);
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .hero {
+      padding: 92px 0 58px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+    }
+
+    .gradient {
+      background: linear-gradient(100deg, #37ff9e, #6bffe9 35%, #8bfab2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 22px auto 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .version {
+      margin-top: 18px;
+      color: #d7d8de;
+      font-size: 13px;
+    }
+
+    .notice {
+      margin: 28px auto 0;
+      max-width: 850px;
+      padding: 16px 20px;
+      text-align: right;
+      background: rgba(255,255,255,.045);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    main { padding-bottom: 80px; }
+
+    section {
+      scroll-margin-top: 90px;
+      margin: 22px 0;
+      padding: 30px;
+      background: rgba(17,19,24,.82);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 27px;
+      line-height: 1.3;
+    }
+
+    .section-number {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding-top: 5px;
+    }
+
+    h3 {
+      margin: 30px 0 14px;
+      font-size: 18px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .feature {
+      padding: 17px 18px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.025);
+      border-radius: 14px;
+      transition: transform .2s, border-color .2s, background .2s;
+    }
+
+    .feature:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,55,95,.28);
+      background: rgba(255,255,255,.045);
+    }
+
+    .feature-title {
+      font-weight: 750;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .feature-desc {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    ul {
+      margin: 0;
+      padding-right: 22px;
+    }
+
+    li {
+      margin: 7px 0;
+      color: #d5d6dc;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    th, td {
+      padding: 15px 17px;
+      text-align: right;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(255,255,255,.045);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    td {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    td:first-child {
+      width: 31%;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .note {
+      margin-top: 18px;
+      padding: 15px 17px;
+      border-right: 3px solid var(--accent);
+      background: rgba(255,55,95,.055);
+      color: var(--muted);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .note strong { color: var(--text); }
+
+    .quick {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .quick a {
+      padding: 12px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .quick a:hover {
+      color: white;
+      border-color: rgba(255,55,95,.3);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 0 50px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer strong { color: var(--text); }
+
+    .back-top {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: rgba(17,19,24,.9);
+      color: white;
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+    }
+
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+      .hero { padding: 65px 0 42px; }
+      section { padding: 21px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .quick { grid-template-columns: repeat(2, 1fr); }
+      h2 { font-size: 23px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { width: min(100% - 20px, 1180px); }
+      section { border-radius: 14px; }
+      .quick { grid-template-columns: 1fr 1fr; }
+      .hero p { font-size: 15px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">F</span>
+        <span>InstaFai</span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل">
+        <a href="#general">عام</a>
+        <a href="#feed">الرئيسية</a>
+        <a href="#reels">الريلز</a>
+        <a href="#downloads">التحميل</a>
+        <a href="#stories">القصص والرسائل</a>
+        <a href="#chat-send">الإرسال</a>
+        <a href="#chat-management">المحادثات</a>
+        <a href="#theme">الثيم</a>
+        <a href="#navigation">التنقل</a>
+        <a href="#developer">المطوّر</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="top"></div>
+
+  <div class="container">
+    <div class="hero">
+
+
+      <h1><span class="gradient">InstaFai</span></h1>
+
+      <p>
+        قائمة شاملة بمزايا أداة InstaFai لتعديل Instagram على iOS،
+        مع أدوات إضافية للخصوصية، التخصيص، التحميل، الرسائل، والريلز.
+      </p>
+
+      <div class="version">تمت التجربة على Instagram 440.0.0</div>
+
+      <div class="notice">
+        <strong>ملاحظة:</strong>
+        جميع الخيارات موجودة داخل قائمة إعدادات الأداة، وتُفتح بالضغط المطوّل
+        على زر الإعدادات في الملف الشخصي، أو من قائمة شعار Instagram في الصفحة الرئيسية.
+      </div>
+
+      <div class="quick">
+        <a href="#general">عام</a>
+        <a href="#downloads">التحميل والحفظ</a>
+        <a href="#stories">القصص والرسائل</a>
+        <a href="#theme">الثيم والألوان</a>
+      </div>
+    </div>
+
+    <main>
+      <section id="general">
+        <div class="section-head">
+          <h2>عام</h2>
+          <span class="section-number">01</span>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature"><div class="feature-title">إخفاء الإعلانات</div><div class="feature-desc">إزالة جميع الإعلانات من التطبيق.</div></div>
+          <div class="feature"><div class="feature-title">إخفاء Meta AI</div><div class="feature-desc">إخفاء أزرار ومزايا الذكاء الاصطناعي.</div></div>
+          <div class="feature"><div class="feature-title">زر نسخ التعليقات</div><div class="feature-desc">إضافة زر نسخ لكل تعليق، بجانب زر الإعجاب.</div></div>
+          <div class="feature"><div class="feature-title">نسخ الوصف</div><div class="feature-desc">نسخ نصوص الوصف بالضغط المطوّل عليها.</div></div>
+          <div class="feature"><div class="feature-title">عدم حفظ عمليات البحث</div><div class="feature-desc">منع حفظ سجل البحث.</div></div>
+          <div class="feature"><div class="feature-title">منتقي ألوان تفصيلي</div><div class="feature-desc">ضغط مطوّل على أداة القطارة في القصص لاختيار اللون بدقة.</div></div>
+          <div class="feature"><div class="feature-title">أزرار Liquid Glass</div><div class="feature-desc">تفعيل أزرار Liquid Glass التجريبية.</div></div>
+          <div class="feature"><div class="feature-title">أسطح Liquid Glass</div><div class="feature-desc">تفعيل تأثير Liquid Glass لعناصر أخرى مثل القوائم.</div></div>
+          <div class="feature"><div class="feature-title">أيقونات التطبيق</div><div class="feature-desc">ضغط مطوّل على شعار Instagram لتغيير أيقونة التطبيق.</div></div>
+          <div class="feature"><div class="feature-title">معاينة مزايا Instagram Plus</div><div class="feature-desc">الإجابة بنعم عندما يسأل التطبيق عن توفّر ميزة مدفوعة. يتطلب إعادة تشغيل.</div></div>
+        </div>
+
+        <h3>الأرقام والتواريخ</h3>
+        <p class="feature-desc">
+          يقرّب Instagram الأرقام الكبيرة قبل عرضها مثل «1.2M»، والرقم الدقيق لا يصل إلى الشاشة أصلاً.
+          تعيد هذه الخيارات الرقم الكامل من المكان الذي يجري فيه التقريب.
+        </p>
+
+        <ul>
+          <li>إظهار عدد المتابعين بدقة: «22,270,963» بدلاً من «22.2M» للمتابعين والمتابَعين والمنشورات.</li>
+          <li>إظهار الإعجابات والمشاهدات بدقة: العدد الحقيقي للإعجابات والتعليقات والمشاركات والمشاهدات والتشغيلات، وعدد المشاهدات أسفل المنشورات في الشبكة.</li>
+          <li>إظهار وقت إعادة النشر: إضافة التاريخ والوقت إلى سطر «أعاد النشر» أعلى المنشور.</li>
+        </ul>
+
+        <div class="note">
+          تبقى الصور المصغّرة في تبويب الريلز بأرقام مقرَّبة: خلاياها تتلقّى معرّف المنشور فقط دون الرقم الحقيقي، فلا سبيل لعرضه.
+        </div>
+
+        <h3>الإشعارات</h3>
+        <ul>
+          <li>إيقاف إشعارات Instagram: رفض تسجيل الإشعارات الفورية والتخلّي عن التسجيل الحالي، فلا يصل شيء إلى الجهاز. يتطلب إعادة تشغيل.</li>
+          <li>بدون إشعارات الرسائل: تجاهل إشعارات المحادثات ومنع ظهورها.</li>
+          <li>كتم صوت الإشعارات: تظهر الإشعارات دون صوت.</li>
+        </ul>
+
+        <div class="note">
+          يشمل الخياران الأخيران كل إشعار يُنشئه التطبيق بنفسه. أما الإشعار الذي يصل والتطبيق مغلق فيرسمه نظام iOS قبل أن يتدخل التطبيق، ولا يمكن تغيير نصه أو صوته من داخل الأداة.
+        </div>
+
+        <h3>الملاحظات (Notes)</h3>
+        <ul>
+          <li>إخفاء شريط الملاحظات في الرسائل.</li>
+          <li>إخفاء أيقونة خريطة الأصدقاء.</li>
+          <li>تفعيل تخصيص ثيمات الملاحظات.</li>
+          <li>ثيمات مخصصة: إيموجي وألوان خلفية ونص من اختيارك.</li>
+        </ul>
+
+        <h3>التركيز ومنع التشتت</h3>
+        <ul>
+          <li>إخفاء المستخدمين المقترحين.</li>
+          <li>إخفاء المحادثات والقنوات المقترحة.</li>
+          <li>إخفاء شبكة المنشورات في تبويب الاستكشاف.</li>
+          <li>إخفاء عمليات البحث الرائجة.</li>
+        </ul>
+      </section>
+
+      <section id="feed">
+        <div class="section-head">
+          <h2>الصفحة الرئيسية (Feed)</h2>
+          <span class="section-number">02</span>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature"><div class="feature-title">إخفاء شريط القصص</div></div>
+          <div class="feature"><div class="feature-title">إخفاء الصفحة الرئيسية بالكامل</div></div>
+          <div class="feature"><div class="feature-title">إخفاء المنشورات المقترحة</div></div>
+          <div class="feature"><div class="feature-title">إخفاء الحسابات المقترحة</div></div>
+          <div class="feature"><div class="feature-title">إخفاء الريلز المقترحة</div></div>
+          <div class="feature"><div class="feature-title">إخفاء منشورات Threads المقترحة</div></div>
+          <div class="feature"><div class="feature-title">تعطيل التشغيل التلقائي للفيديو</div></div>
+        </div>
+      </section>
+
+      <section id="reels">
+        <div class="section-head">
+          <h2>الريلز (Reels)</h2>
+          <span class="section-number">03</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الميزة</th><th>الوصف</th></tr></thead>
+            <tbody>
+              <tr><td>التحكم باللمس</td><td>تغيير ما يحدث عند الضغط على الريل.</td></tr>
+              <tr><td>إظهار شريط التقدّم دائماً</td><td>إظهار شريط التقدم في كل ريل.</td></tr>
+              <tr><td>منع إلغاء الكتم التلقائي</td><td>منع تشغيل الصوت عند استخدام أزرار الصوت.</td></tr>
+              <tr><td>تأكيد التحديث</td><td>تنبيه قبل تحديث قائمة الريلز.</td></tr>
+              <tr><td>وضع العرض النظيف</td><td>إخفاء الأزرار والوصف وزر الإجراء التي تغطي الفيديو.</td></tr>
+              <tr><td>زر تبديل العرض النظيف</td><td>زر على يسار الريل لتفعيل وضع العرض النظيف وإيقافه، ويبقى ظاهراً أثناء تفعيله.</td></tr>
+              <tr><td>إخفاء رأس الريلز</td><td>إخفاء الشريط العلوي أثناء المشاهدة.</td></tr>
+              <tr><td>إخفاء زر Blend</td><td>إخفاء زر فتح Blend في الرسائل.</td></tr>
+              <tr><td>منع التمرير</td><td>منع الانتقال إلى الريل التالي.</td></tr>
+              <tr><td>منع التصفح المفرط</td><td>تحديد عدد الريلز المتاحة ومنع التحديث.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="downloads">
+        <div class="section-head">
+          <h2>التحميل والحفظ</h2>
+          <span class="section-number">04</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الميزة</th><th>الوصف</th></tr></thead>
+            <tbody>
+              <tr><td>مكان الحفظ</td><td>اختيار الوجهة: السؤال في كل مرة / ألبوم الكاميرا / مكتبة FD / تطبيق الملفات.</td></tr>
+              <tr><td>تحميل منشورات الصفحة الرئيسية</td><td>ضغط مطوّل بعدة أصابع لتحميل المنشور.</td></tr>
+              <tr><td>تحميل الريلز</td><td>ضغط مطوّل على الريل للتحميل.</td></tr>
+              <tr><td>تحميل القصص</td><td>ضغط مطوّل أثناء مشاهدة القصة.</td></tr>
+              <tr><td>زر تحميل في الصفحة الرئيسية</td><td>زر تحميل بجانب زر إعادة النشر والإرسال.</td></tr>
+              <tr><td>زر تحميل في القصص</td><td>زر تحميل في أسفل القصة بجانب زر الإعجاب.</td></tr>
+              <tr><td>زر تحميل في الريلز</td><td>زر تحميل ضمن أزرار الريلز الجانبية.</td></tr>
+              <tr><td>أزرار الوسائط في الرسائل</td><td>زر تحميل وزر تعليم كمشاهَد عند فتح صورة أو فيديو في المحادثة.</td></tr>
+              <tr><td>حفظ صورة الملف الشخصي</td><td>تكبير الصورة ثم الضغط المطوّل لتحميلها.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>مكتبة FD</h3>
+        <p class="feature-desc">
+          مجلد خاص داخل التطبيق تُحفظ فيه الوسائط عند اختيار «FD library» كمكان للحفظ.
+          يمكن فتحه من قائمة شعار Instagram أو من قائمة زر الإعدادات، ويعرض كل ما تم حفظه مرتباً من الأحدث.
+          المجلد متاح أيضاً عبر تطبيق «الملفات».
+        </p>
+      </section>
+
+      <section id="stories">
+        <div class="section-head">
+          <h2>القصص والرسائل</h2>
+          <span class="section-number">05</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الميزة</th><th>الوصف</th></tr></thead>
+            <tbody>
+              <tr><td>الاحتفاظ بالرسائل المحذوفة</td><td>إبقاء الرسائل المحذوفة ظاهرة في المحادثة.</td></tr>
+              <tr><td>تعليم الرسائل كمقروءة يدوياً</td><td>زر لتعليم الرسائل كمقروءة عند الرغبة.</td></tr>
+              <tr><td>تعطيل مؤشر الكتابة</td><td>إخفاء إشعار «يكتب الآن» عن الطرف الآخر.</td></tr>
+              <tr><td>إعادة تشغيل الوسائط بلا حدود</td><td>إعادة تشغيل الصور والفيديوهات المؤقتة دون انتهائها.</td></tr>
+              <tr><td>تعطيل قيود العرض مرة واحدة</td><td>جعل الوسائط ذات العرض الواحد كالعادية.</td></tr>
+              <tr><td>تعطيل كشف لقطة الشاشة</td><td>منع إشعار الطرف الآخر بأخذ لقطة شاشة.</td></tr>
+              <tr><td>إبقاء القصص غير مشاهَدة على جهازك</td><td>مشاهدة القصة لا تُطفئ الحلقة الملوّنة، فتبقى القصص التي شاهدتها ظاهرة كأنها جديدة.</td></tr>
+              <tr><td>تعطيل إشعار مشاهدة القصة</td><td>عدم إعلام صاحب القصة بأنك شاهدتها.</td></tr>
+              <tr><td>تعطيل إنشاء Instants</td><td>إخفاء إمكانية إنشاء وإرسال Instants.</td></tr>
+              <tr><td>وقت نشر القصة</td><td>يستبدل «2h» في أعلى القصة بتاريخ ووقت النشر الفعلي.</td></tr>
+              <tr><td>إيقاف القصص المصوّرة</td><td>تتوقف قصص الصور عن الانتقال تلقائياً وتنتظر ضغطك.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>زر «تعليم كمشاهَد» في القصص</h3>
+        <p class="feature-desc">
+          زر العين في أسفل القصة يقوم بتعليم القصة الحالية كمشاهَدة
+          <strong>على جهازك وعند صاحب القصة معاً</strong>، ثم يخرج من القصة.
+          بهذا يمكنك تصفّح القصص بصمت، وتعليم ما تريد فقط.
+        </p>
+
+        <h3>اختصارات قائمة الرسائل</h3>
+        <ul>
+          <li>تعليم المحادثة كمقروءة.</li>
+          <li>إعادة تشغيل الوسائط دون انتهائها / انتهاء الوسائط بعد المشاهدة.</li>
+          <li>إرسال ملف.</li>
+          <li>إرسال ملف كرسالة صوتية.</li>
+        </ul>
+      </section>
+
+      <section id="chat-send">
+        <div class="section-head">
+          <h2>الإرسال في المحادثات</h2>
+          <span class="section-number">06</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الميزة</th><th>الوصف</th></tr></thead>
+            <tbody>
+              <tr><td>إرسال الملفات</td><td>إرسال أي ملف من تطبيق «الملفات» عبر مسار الرفع الخاص بـ Instagram نفسه.</td></tr>
+              <tr><td>ملف كرسالة صوتية</td><td>اختيار أي ملف صوتي أو مرئي وإرسال صوته فقط كرسالة صوتية.</td></tr>
+              <tr><td>صوت الريل كرسالة صوتية</td><td>زر في الريلز يفتح قائمة المشاركة نفسها لاختيار المستلمين، ثم يُرسل صوت الريل كرسالة صوتية.</td></tr>
+              <tr><td>الاستماع قبل الإرسال</td><td>تشغيل التسجيل الصوتي بعد انتهائه، مع خيار الإرسال أو التجاهل.</td></tr>
+              <tr><td>الرفع بجودة عالية</td><td>إبقاء مفتاح الجودة العالية الخاص بـ Instagram مفعّلاً لكل ما يُرسل في المحادثات.</td></tr>
+              <tr><td>حد مليون حرف</td><td>رفع حد طول الرسالة الواحدة إلى مليون حرف.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          خيارات الملفات والرسائل الصوتية تُضاف إلى قائمة <strong>+</strong> داخل المحادثة، لذا يجب أن تكون هناك محادثة مفتوحة.
+          وأما صوت الريل فيُرسل من شاشة الريل نفسها: يفتح الزر قائمة المشاركة لاختيار المستلمين، ثم يُرسل الصوت وحده.
+          أما إرسال الريل نفسه فله زره المعتاد.
+        </div>
+      </section>
+
+      <section id="chat-management">
+        <div class="section-head">
+          <h2>إدارة المحادثات</h2>
+          <span class="section-number">07</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الميزة</th><th>الوصف</th></tr></thead>
+            <tbody>
+              <tr><td>إخفاء أزرار الاتصال</td><td>إزالة أزرار الاتصال الصوتي والمرئي من أعلى المحادثات.</td></tr>
+              <tr><td>زر «إدارة»</td><td>زر يظهر فوق قائمة الرسائل المباشرة، ومنه تُفتح كل خيارات الإدارة.</td></tr>
+              <tr><td>اختيار عدة محادثات</td><td>شاشة بمربّعات اختيار لتحديد عدة محادثات دفعة واحدة وإخفائها معاً.</td></tr>
+              <tr><td>وضع التعديل الأصلي</td><td>تسليم التحديد إلى وضع التعديل داخل Instagram نفسه: حذف، كتم، تعليم كمقروء، نقل إلى مجلد.</td></tr>
+              <tr><td>المحادثات المخفية</td><td>المحادثات المخفية تختفي من صندوق الوارد، وتُدرَج في إعدادات الأداة لإلغاء إخفائها.</td></tr>
+              <tr><td>إظهار مؤقّت</td><td>إظهار المحادثات المخفية في صندوق الوارد دون إلغاء إخفائها.</td></tr>
+              <tr><td>قفل المحادثات</td><td>قفل محادثات مختارة خلف Face ID أو Touch ID أو رمز الجهاز، ويُطلب التحقق قبل فتحها.</td></tr>
+              <tr><td>محادثات المجلدات فقط</td><td>إظهار المحادثات التي نقلتها إلى مجلد فقط، واستبعاد ما عداها.</td></tr>
+              <tr><td>تخصيص أسماء المحادثات</td><td>لون وخط مخصصان لأسماء المحادثات في صندوق الوارد.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          الإخفاء والقفل يتمّان على جهازك فقط، ولا يُبلَّغ بهما Instagram، فلا يلاحظ الطرف الآخر أي اختلاف.
+          القفل يحمي من التقاط الهاتف وهو مفتوح، لا ممن يعرف رمز جهازك أصلاً.
+        </div>
+      </section>
+
+      <section id="theme">
+        <div class="section-head">
+          <h2>الثيم والألوان</h2>
+          <span class="section-number">08</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الميزة</th><th>الوصف</th></tr></thead>
+            <tbody>
+              <tr><td>ثيم OLED</td><td>إعادة تلوين أسطح Instagram الداكنة بالأسود الصافي.</td></tr>
+              <tr><td>لون مخصص</td><td>اختيار أي لون من عجلة الألوان بدل الأسود.</td></tr>
+              <tr><td>مدى الثيم</td><td>التحكم في مدى فتح السطح الذي يُعاد تلوينه.</td></tr>
+              <tr><td>أين يُطبَّق</td><td>مفاتيح منفصلة للتنبيهات، وفقاعات المحادثة، والأزرار، والقوائم، وشريط Liquid Glass.</td></tr>
+              <tr><td>لوحة المفاتيح</td><td>تلوين لوحة المفاتيح داخل Instagram، مع إمكانية لون منفصل لها.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          يعمل الثيم فقط عندما يكون Instagram في الوضع الداكن، ويترك ألوان التمييز والصور والصور الشخصية كما هي.
+        </div>
+      </section>
+
+      <section id="navigation">
+        <div class="section-head">
+          <h2>شريط التنقل</h2>
+          <span class="section-number">09</span>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature"><div class="feature-title">ترتيب الأيقونات</div><div class="feature-desc">ترتيب الأيقونات في الشريط السفلي.</div></div>
+          <div class="feature"><div class="feature-title">التمرير للتنقل</div><div class="feature-desc">التمرير للتنقل بين التبويبات.</div></div>
+          <div class="feature"><div class="feature-title">إخفاء التبويبات</div><div class="feature-desc">إخفاء تبويبات: الرئيسية، الاستكشاف، الريلز، والإنشاء.</div></div>
+        </div>
+      </section>
+
+      <section id="confirmations">
+        <div class="section-head">
+          <h2>تأكيد الإجراءات</h2>
+          <span class="section-number">10</span>
+        </div>
+
+        <p class="feature-desc">تنبيه قبل تنفيذ الإجراء لتفادي الضغط بالخطأ:</p>
+        <ul>
+          <li>الإعجاب بالمنشورات والقصص.</li>
+          <li>الإعجاب بالريلز.</li>
+          <li>المتابعة.</li>
+          <li>إعادة النشر.</li>
+          <li>المكالمات الصوتية والمرئية.</li>
+          <li>إرسال الرسائل الصوتية.</li>
+          <li>قبول أو رفض طلبات المتابعة.</li>
+          <li>تفعيل وضع الرسائل المختفية.</li>
+          <li>نشر التعليق.</li>
+          <li>تغيير ثيم المحادثة.</li>
+          <li>التفاعل مع الملصقات في القصص.</li>
+        </ul>
+      </section>
+
+      <section id="quick-access">
+        <div class="section-head">
+          <h2>قوائم الوصول السريع</h2>
+          <span class="section-number">11</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الطريقة</th><th>النتيجة</th></tr></thead>
+            <tbody>
+              <tr><td>الضغط المطوّل على زر الإعدادات في الملف الشخصي</td><td>قائمة: إعدادات Instagram / InstaFai / مكتبة FD.</td></tr>
+              <tr><td>الضغط على شعار Instagram في الرئيسية</td><td>Following / Favorites / InstaFai / مكتبة FD.</td></tr>
+              <tr><td>الضغط المطوّل على تبويب الرئيسية</td><td>فتح إعدادات الأداة مباشرة.</td></tr>
+              <tr><td>فتح الإعدادات عند تشغيل التطبيق</td><td>خيار لفتح قائمة الأداة تلقائياً.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="account-log">
+        <div class="section-head">
+          <h2>سجل الحسابات</h2>
+          <span class="section-number">12</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الميزة</th><th>الوصف</th></tr></thead>
+            <tbody>
+              <tr><td>تسجيل الحسابات المُزارة</td><td>يسجّل كل حساب تفتحه، مع عدد مرات الزيارة ووقت آخر زيارة.</td></tr>
+              <tr><td>إدارة السجل</td><td>سحب لنسيان حساب واحد، أو مسح السجل بالكامل، أو نسخه كنص.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          السجل محفوظ في ملف داخل مساحة Instagram على جهازك فقط، ولا يُرسل إلى أي جهة. حسابك الشخصي مستثنى.
+        </div>
+      </section>
+
+      <section id="developer">
+        <div class="section-head">
+          <h2>المطوّر</h2>
+          <span class="section-number">13</span>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature"><div class="feature-title">Faisal.Dev</div><div class="feature-desc">المطوّر.</div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="container">
+      <strong>InstaFai</strong> — Instagram iOS Modification
+      <br>
+      <span>Faisal.Dev</span>
+    </div>
+  </footer>
+
+  <a class="back-top" id="backTop" href="#top" aria-label="العودة للأعلى">↑</a>
+
+  <script>
+    const backTop = document.getElementById("backTop");
+
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("visible", window.scrollY > 500);
+    });
+  </script>
+</body>
+</html>
